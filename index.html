@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upwork Job Application SOP — WordFunnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f6f3ee;
+    --accent: #14532d;
+    --accent-light: #dcfce7;
+    --accent-mid: #22c55e;
+    --warm: #92400e;
+    --warm-light: #fef3c7;
+    --red: #991b1b;
+    --red-light: #fee2e2;
+    --blue: #1e40af;
+    --blue-light: #dbeafe;
+    --border: #d6d0c4;
+    --muted: #78716c;
+    --card: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--accent);
+    color: white;
+    padding: 4rem 2rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(34,197,94,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--accent-mid);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow);
+  }
+  .toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 2rem;
+  }
+  @media (max-width: 600px) {
+    .toc ol { grid-template-columns: 1fr; }
+  }
+  .toc li {
+    counter-increment: toc;
+  }
+  .toc li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: color 0.2s;
+  }
+  .toc li a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+    min-width: 1.6rem;
+  }
+  .toc li a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+    background: var(--accent);
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section p, .section li {
+    font-size: 0.975rem;
+    color: #374151;
+  }
+  .section p + p { margin-top: 0.75rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow);
+    margin-top: 1rem;
+  }
+  .card + .card { margin-top: 0.75rem; }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── STEP LIST ── */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin-top: 1rem;
+  }
+  .steps > li {
+    counter-increment: step;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e8e4dd;
+    align-items: flex-start;
+  }
+  .steps > li:last-child { border-bottom: none; }
+  .steps > li::before {
+    content: counter(step);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    min-width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .step-content { flex: 1; }
+  .step-content strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .step-content p {
+    font-size: 0.925rem;
+    color: #4b5563;
+    margin: 0;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: 10px;
+    padding: 1.1rem 1.35rem;
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.925rem;
+    line-height: 1.6;
+  }
+  .callout-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+  .callout.green {
+    background: var(--accent-light);
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+  }
+  .callout.amber {
+    background: var(--warm-light);
+    border: 1px solid #fde68a;
+    color: #78350f;
+  }
+  .callout.red {
+    background: var(--red-light);
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+  }
+  .callout.blue {
+    background: var(--blue-light);
+    border: 1px solid #bfdbfe;
+    color: #1e3a5f;
+  }
+
+  /* ── CODE / REFERENCE ── */
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: #f0ece4;
+    padding: 0.15em 0.45em;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  /* ── TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.925rem;
+  }
+  .ref-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .ref-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid #eae6de;
+    color: #374151;
+    vertical-align: top;
+  }
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    flex-shrink: 0;
+  }
+  @media (max-width: 700px) {
+    .flow { flex-direction: column; gap: 0; }
+    .flow-arrow { transform: rotate(90deg); padding: 0.2rem 0; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+  footer strong {
+    color: var(--ink);
+  }
+
+  /* ── LINK STYLE ── */
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    .container { padding: 1.5rem 1.25rem 3rem; }
+    .card { padding: 1.25rem; }
+    .section-header { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Internal SOP — Confidential</div>
+    <h1>Upwork Job Application<br>Standard Operating Procedure</h1>
+    <p>A complete guide for submitting job proposals on behalf of the WordFunnel agency. Follow every step exactly — speed and accuracy are critical.</p>
+  </div>
+</header>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<main class="container">
+
+  <!-- ── TOC ── -->
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#setup">Initial Setup &amp; Access</a></li>
+      <li><a href="#overview">Process Overview</a></li>
+      <li><a href="#workflow">Step-by-Step Workflow</a></li>
+      <li><a href="#fixed">Fixed-Price Jobs</a></li>
+      <li><a href="#hourly">Hourly Jobs</a></li>
+      <li><a href="#screening">Screening Questions</a></li>
+      <li><a href="#after">After Submitting</a></li>
+      <li><a href="#edge">Edge Cases &amp; Troubleshooting</a></li>
+      <li><a href="#reference">Quick Reference</a></li>
+      <li><a href="#rules">Standing Rules</a></li>
+    </ol>
+  </nav>
+
+  <!-- ══════════ 1. SETUP ══════════ -->
+  <section class="section" id="setup">
+    <div class="section-header">
+      <span class="section-number">1</span>
+      <h2>Initial Setup &amp; Access</h2>
+    </div>
+    <p>Before you can begin applying for jobs, the following accounts and tools need to be configured. Sean will coordinate each of these with you.</p>
+
+    <div class="card">
+      <h3>Zapier SMS Notifications</h3>
+      <p>Your phone number will be connected to a Zapier automation that sends you an SMS every time a new matching Upwork job is detected. You will need to confirm the Zapier connection SMS you receive in real time.</p>
+    </div>
+
+    <div class="card">
+      <h3>Upwork Freelancer Account</h3>
+      <p>Create your own Upwork freelancer account. Once created, Sean will invite you to the <strong>WordFunnel agency account</strong> as a manager so you can submit proposals on behalf of team members.</p>
+    </div>
+
+    <div class="card">
+      <h3>Google Sheet Access</h3>
+      <p>Sean will share the job applications spreadsheet with your email address. This sheet pulls Upwork job data via API and uses AI to generate proposals automatically.</p>
+      <p><strong>Spreadsheet:</strong> <a href="https://docs.google.com/spreadsheets/d/11_Gqsx5XtFk6H9-EtmgXX9g8U8IUnINsCxrzrJITrcU" target="_blank">WordFunnel — Job Applications</a></p>
+      <p style="margin-top:0.5rem;">There are two sheets to know:</p>
+      <table class="ref-table">
+        <tr>
+          <th>Sheet Name</th>
+          <th>Job Type</th>
+          <th>Proposal From</th>
+        </tr>
+        <tr>
+          <td><span class="mono">Job Apps - Mktg</span></td>
+          <td>Marketing jobs</td>
+          <td>Sean</td>
+        </tr>
+        <tr>
+          <td><span class="mono">Job Apps - Dev</span></td>
+          <td>Development jobs</td>
+          <td>Sergio</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. OVERVIEW ══════════ -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <span class="section-number">2</span>
+      <h2>Process Overview</h2>
+    </div>
+    <p>The end-to-end flow is simple. Everything you need to submit a proposal is already prepared in the Google Sheet — your job is to copy it into Upwork accurately and quickly.</p>
+
+    <div class="flow">
+      <div class="flow-step">📱 SMS Alert</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📊 Open Sheet</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">🔗 Click Job URL</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">📝 Apply on Upwork</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">✅ Mark Applied</div>
+    </div>
+
+    <div class="callout red">
+      <span class="callout-icon">⏱</span>
+      <div><strong>5-Minute Rule.</strong> You must apply within 5 minutes of receiving the SMS notification. Speed is a competitive advantage — these jobs attract many applicants fast. Everything is pre-filled on the sheet, so this is entirely feasible since the work is just copy and paste.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. WORKFLOW ══════════ -->
+  <section class="section" id="workflow">
+    <div class="section-header">
+      <span class="section-number">3</span>
+      <h2>Step-by-Step Workflow</h2>
+    </div>
+
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <strong>Receive SMS Notification</strong>
+            <p>A text message from the Zapier automation will alert you that a new job has been added to the sheet.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Open the Google Sheet</strong>
+            <p>Navigate to the correct sheet tab — <span class="mono">Job Apps - Mktg</span> for marketing jobs or <span class="mono">Job Apps - Dev</span> for development jobs. The SMS will indicate which type.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Click the Job URL</strong>
+            <p>In the latest row (bottom of the sheet), click the job URL to open the Upwork posting. Sign into Upwork if prompted.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Click "Apply Now"</strong>
+            <p>On the Upwork job posting page, click the green <strong>"Apply Now"</strong> button.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Select the Team &amp; Team Member</strong>
+            <p>Under <em>"Who will this proposal come from?"</em> — select <strong>WordFunnel</strong> as the team, then choose the appropriate team member:</p>
+            <table class="ref-table" style="margin-top:0.5rem;">
+              <tr><td><span class="mono">Job Apps - Mktg</span> sheet</td><td>→ Select <strong>Sean</strong></td></tr>
+              <tr><td><span class="mono">Job Apps - Dev</span> sheet</td><td>→ Select <strong>Sergio</strong></td></tr>
+            </table>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Fill In the Proposal</strong>
+            <p>Copy and paste the relevant fields from the Google Sheet into the Upwork form. See Sections 4–6 below for exactly what to copy based on job type.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Skip "Boost Your Proposal"</strong>
+            <p>You will see an option to boost the proposal for additional visibility. <strong>Ignore this — leave it unchecked</strong> and scroll past it.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Submit</strong>
+            <p>Click the green <strong>"Send for [#] of Connects"</strong> button to submit the proposal.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. FIXED-PRICE ══════════ -->
+  <section class="section" id="fixed">
+    <div class="section-header">
+      <span class="section-number">4</span>
+      <h2>Fixed-Price Jobs</h2>
+    </div>
+    <p>For fixed-price jobs, you will set up milestones in addition to the cover letter. The sheet provides up to three milestones with pre-filled data.</p>
+
+    <div class="card">
+      <h3>What to Copy</h3>
+      <table class="ref-table">
+        <tr>
+          <th>Field</th>
+          <th>Sheet Columns</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>Milestone 1–3 Descriptions</td>
+          <td><span class="mono">B – J</span></td>
+          <td>Each milestone has a description, timeline, and dollar amount</td>
+        </tr>
+        <tr>
+          <td>Cover Letter</td>
+          <td><span class="mono">Column L (JOBAPP)</span></td>
+          <td>The proposal / cover letter text</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout blue">
+      <span class="callout-icon">ℹ️</span>
+      <div>Milestone columns (B–J) are <strong>only used for fixed-price jobs</strong>. Even if these columns contain data on an hourly job row, ignore them — they do not apply.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. HOURLY ══════════ -->
+  <section class="section" id="hourly">
+    <div class="section-header">
+      <span class="section-number">5</span>
+      <h2>Hourly Jobs</h2>
+    </div>
+    <p>For hourly jobs, you only need to copy the cover letter. There are no milestones.</p>
+
+    <div class="card">
+      <h3>What to Copy</h3>
+      <table class="ref-table">
+        <tr>
+          <th>Field</th>
+          <th>Sheet Column</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>Cover Letter</td>
+          <td><span class="mono">Column L (JOBAPP)</span></td>
+          <td>The full proposal / cover letter to paste into Upwork</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. SCREENING ══════════ -->
+  <section class="section" id="screening">
+    <div class="section-header">
+      <span class="section-number">6</span>
+      <h2>Screening Questions</h2>
+    </div>
+    <p>Some job postings — both fixed-price and hourly — include screening questions the client wants answered as part of the proposal. There can be anywhere from 0 to 5 screening questions per job.</p>
+
+    <div class="card">
+      <p>The answers to all screening questions are pre-filled on the sheet. Copy and paste each answer into the corresponding screening question field on the Upwork application form.</p>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-icon">✓</span>
+      <div>Always check the sheet for screening question answers before submitting, even if the Upwork form shows them as optional.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. AFTER SUBMITTING ══════════ -->
+  <section class="section" id="after">
+    <div class="section-header">
+      <span class="section-number">7</span>
+      <h2>After Submitting</h2>
+    </div>
+    <p>Once a proposal has been successfully submitted on Upwork, return to the Google Sheet and update the status for that row.</p>
+
+    <div class="card">
+      <h3>Mark as Applied</h3>
+      <p>Find the <strong>Status</strong> column for the job row you just submitted and enter <span class="mono">APPLIED</span>. This keeps the team informed about which jobs have been handled.</p>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-icon">✓</span>
+      <div>After marking the status, you're done. Wait for the next SMS notification and repeat the process.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. EDGE CASES ══════════ -->
+  <section class="section" id="edge">
+    <div class="section-header">
+      <span class="section-number">8</span>
+      <h2>Edge Cases &amp; Troubleshooting</h2>
+    </div>
+    <p>Most of the time, the process is straightforward copy-and-paste. But here's what to do when things don't look right.</p>
+
+    <div class="card">
+      <table class="ref-table">
+        <tr>
+          <th style="width:40%;">Situation</th>
+          <th>What to Do</th>
+        </tr>
+        <tr>
+          <td>The cover letter or milestone data looks incomplete, garbled, or wrong</td>
+          <td><strong>Do not submit.</strong> Slack Sean immediately with the job URL.</td>
+        </tr>
+        <tr>
+          <td>The Upwork job posting has already been closed or removed</td>
+          <td>Skip it. Mark <span class="mono">CLOSED</span> in the Status column on the sheet.</td>
+        </tr>
+        <tr>
+          <td>Screening question answers on the sheet don't seem to match the actual questions on Upwork</td>
+          <td><strong>Do not guess.</strong> Slack Sean with the job URL and a note about the mismatch.</td>
+        </tr>
+        <tr>
+          <td>You're unsure whether a job is marketing or dev</td>
+          <td>The sheet tab it's on determines this. <span class="mono">Mktg</span> = Sean, <span class="mono">Dev</span> = Sergio. If something seems miscategorized, Slack Sean.</td>
+        </tr>
+        <tr>
+          <td>Upwork shows an error or won't let you submit</td>
+          <td>Screenshot the error and Slack Sean immediately.</td>
+        </tr>
+        <tr>
+          <td>You can't respond within 5 minutes</td>
+          <td>Apply as soon as you can — better late than never. If you'll be unavailable for an extended period, let Sean know in advance.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="callout amber">
+      <span class="callout-icon">⚡</span>
+      <div><strong>When in doubt, Slack Sean.</strong> It's always better to ask than to submit something incorrect. Speed matters, but accuracy matters more.</div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. QUICK REF ══════════ -->
+  <section class="section" id="reference">
+    <div class="section-header">
+      <span class="section-number">9</span>
+      <h2>Quick Reference</h2>
+    </div>
+
+    <div class="card">
+      <h3>Column Reference by Job Type</h3>
+      <table class="ref-table">
+        <tr>
+          <th>Data</th>
+          <th>Columns</th>
+          <th>Applies To</th>
+        </tr>
+        <tr>
+          <td>Milestones 1–3 (description, timeline, amount)</td>
+          <td><span class="mono">B – J</span></td>
+          <td>Fixed-price only</td>
+        </tr>
+        <tr>
+          <td>Cover Letter (JOBAPP)</td>
+          <td><span class="mono">L</span></td>
+          <td>All jobs</td>
+        </tr>
+        <tr>
+          <td>Screening Questions 1–5</td>
+          <td>See sheet headers</td>
+          <td>Any job (0–5 questions)</td>
+        </tr>
+        <tr>
+          <td>Status</td>
+          <td>Status column</td>
+          <td>All jobs — mark <span class="mono">APPLIED</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Team Member Selection</h3>
+      <table class="ref-table">
+        <tr>
+          <td><span class="mono">Job Apps - Mktg</span></td>
+          <td>→ Sean</td>
+        </tr>
+        <tr>
+          <td><span class="mono">Job Apps - Dev</span></td>
+          <td>→ Sergio</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. RULES ══════════ -->
+  <section class="section" id="rules">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2>Standing Rules</h2>
+    </div>
+
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <div class="step-content">
+            <strong>Apply within 5 minutes of each SMS</strong>
+            <p>Speed is a competitive advantage on Upwork. The sheet is pre-filled — it's a copy-paste job.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Notify Sean when connects run low</strong>
+            <p>Every proposal costs Upwork "connects." When you notice the account is running low, Slack Sean so he can purchase more.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Do not handle client messages</strong>
+            <p>Sean manages all client communication. Your role is exclusively submitting proposals — nothing else.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Always mark Status after applying</strong>
+            <p>Go back to the sheet and enter <span class="mono">APPLIED</span> in the Status column for every submitted job.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>When in doubt, Slack Sean</strong>
+            <p>Never guess on proposal content. If anything looks off, reach out before submitting.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>WordFunnel</strong> — Upwork Job Application SOP<br>
+  Last updated: April 2026 · Internal use only
+</footer>
+
+</body>
+</html>
